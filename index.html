@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Настольные и мини вентиляторы на Uzum — инвест-заметка</title>
+<style>  :root{
+    --paper:#f4f6f5; --surface:#ffffff; --surface-2:#fbfcfb;
+    --ink:#15181c; --muted:#5b646b; --faint:#8b939a; --line:#e3e6e5;
+    --accent:#0f766e; --accent-ink:#0a534d; --accent-soft:#d8ebe7;
+    --good:#15803d; --good-bg:#e5f2e8; --warn:#b45309; --warn-bg:#f7ecd8;
+    --bad:#b91c1c; --bad-bg:#f6e0df;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+    --wrap:860px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --paper:#0f1214; --surface:#171b1e; --surface-2:#12161a;
+      --ink:#e9edee; --muted:#9aa4ab; --faint:#6b757c; --line:#262c30;
+      --accent:#2dd4bf; --accent-ink:#7ee7d8; --accent-soft:#123a35;
+      --good:#4ade80; --good-bg:#12241a; --warn:#fbbf24; --warn-bg:#2a2110;
+      --bad:#f87171; --bad-bg:#2a1514;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#0f1214; --surface:#171b1e; --surface-2:#12161a;
+    --ink:#e9edee; --muted:#9aa4ab; --faint:#6b757c; --line:#262c30;
+    --accent:#2dd4bf; --accent-ink:#7ee7d8; --accent-soft:#123a35;
+    --good:#4ade80; --good-bg:#12241a; --warn:#fbbf24; --warn-bg:#2a2110;
+    --bad:#f87171; --bad-bg:#2a1514;
+  }
+  :root[data-theme="light"]{
+    --paper:#f4f6f5; --surface:#ffffff; --surface-2:#fbfcfb;
+    --ink:#15181c; --muted:#5b646b; --faint:#8b939a; --line:#e3e6e5;
+    --accent:#0f766e; --accent-ink:#0a534d; --accent-soft:#d8ebe7;
+    --good:#15803d; --good-bg:#e5f2e8; --warn:#b45309; --warn-bg:#f7ecd8;
+    --bad:#b91c1c; --bad-bg:#f6e0df;
+  }
+  *{box-sizing:border-box}
+  body{margin:0}
+  .doc{font-family:var(--sans);color:var(--ink);background:var(--paper);
+    line-height:1.6;-webkit-font-smoothing:antialiased;padding:0 20px 96px}
+  .col{max-width:var(--wrap);margin:0 auto}
+  .num{font-family:var(--mono);font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+
+  .masthead{border-bottom:2px solid var(--ink);padding:40px 0 18px;margin-bottom:8px}
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent-ink);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  h1{font-size:34px;line-height:1.12;font-weight:700;letter-spacing:-.02em;margin:14px 0 8px;text-wrap:balance}
+  .dek{font-size:17px;color:var(--muted);max-width:62ch;margin:0}
+  .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:12.5px;color:var(--faint);font-family:var(--mono)}
+
+  h2{font-size:13px;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;
+    color:var(--accent-ink);margin:0 0 16px;padding-top:8px}
+  section{padding:36px 0;border-bottom:1px solid var(--line)}
+  h3{font-size:20px;font-weight:650;letter-spacing:-.01em;margin:0 0 6px}
+  p{margin:0 0 12px;max-width:66ch}
+  a.src{color:inherit;text-decoration:none;border-bottom:1px dotted var(--accent);
+    white-space:nowrap;transition:background .12s}
+  a.src::after{content:"\2197";font-size:.72em;vertical-align:.35em;color:var(--accent);margin-left:1px}
+  a.src:hover{background:var(--accent-soft)}
+  strong{font-weight:650}
+
+  .verdict{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--warn);
+    border-radius:12px;padding:22px 24px;display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start}
+  .verdict .badge{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--warn);background:var(--warn-bg);padding:5px 11px;border-radius:20px;white-space:nowrap}
+  .verdict-good{border-left-color:var(--good)}
+  .verdict-good .badge{color:var(--good);background:var(--good-bg)}
+  .verdict-warn{border-left-color:var(--warn)}
+  .verdict-warn .badge{color:var(--warn);background:var(--warn-bg)}
+  .verdict-bad{border-left-color:var(--bad)}
+  .verdict-bad .badge{color:var(--bad);background:var(--bad-bg)}
+  .verdict .vtext{flex:1;min-width:260px}
+  .verdict h3{margin:0 0 6px;font-size:19px}
+  .verdict p{margin:0;color:var(--muted);font-size:15px}
+
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media(max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}}
+  .kpi{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:16px 16px 14px}
+  .kpi .lbl{font-size:12px;color:var(--muted);margin-bottom:8px}
+  .kpi .big{font-family:var(--mono);font-size:23px;font-weight:600;letter-spacing:-.01em}
+  .kpi .sub{font-family:var(--mono);font-size:12px;color:var(--faint);margin-top:3px}
+  .kpi .sub.dn{color:var(--bad)}
+  .kpi .sub.up{color:var(--good)}
+
+  .dims{display:flex;flex-direction:column;gap:2px;margin-top:6px}
+  .dim{display:grid;grid-template-columns:14px 210px 1fr;gap:12px;align-items:start;
+    padding:11px 0;border-top:1px solid var(--line)}
+  .dim:first-child{border-top:none}
+  .sdot{width:11px;height:11px;border-radius:50%;margin-top:5px}
+  .sdot.g{background:var(--good)} .sdot.a{background:var(--warn)} .sdot.r{background:var(--bad)}
+  .dim .dname{font-weight:600;font-size:14.5px}
+  .dim .dnote{color:var(--muted);font-size:14px}
+  @media(max-width:620px){.dim{grid-template-columns:14px 1fr}.dim .dnote{grid-column:2}}
+
+  .tw{overflow-x:auto;border:1px solid var(--line);border-radius:11px;background:var(--surface)}
+  table{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+  th,td{text-align:right;padding:11px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+  th:first-child,td:first-child{text-align:left;white-space:normal}
+  thead th{font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;
+    color:var(--muted);font-weight:600;background:var(--surface-2)}
+  tbody tr:last-child td{border-bottom:none}
+  td.n,th.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
+  tr.lead td{background:var(--accent-soft)}
+  .rev{font-family:var(--mono);color:var(--accent-ink);font-weight:600}
+
+  .finds{display:flex;flex-direction:column;gap:14px}
+  .find{display:grid;grid-template-columns:30px 1fr;gap:14px;align-items:start}
+  .find .fn{font-family:var(--mono);font-size:15px;color:var(--accent);font-weight:600;padding-top:1px}
+  .find .ft{font-weight:650;font-size:15.5px;margin-bottom:2px}
+  .find p{margin:0;color:var(--muted);font-size:14.5px}
+
+  .pl th.n,.pl td.n{min-width:104px}
+  td.pos{color:var(--good);font-weight:600} td.neg{color:var(--bad);font-weight:600}
+  .pct{color:var(--faint);font-size:12px}
+
+  .calc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;margin-top:6px}
+  .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  @media(max-width:640px){.calc-grid{grid-template-columns:1fr}}
+  .inputs{display:flex;flex-direction:column;gap:14px}
+  .field{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px}
+  .field label{font-size:13.5px;color:var(--muted)}
+  .field .unit{font-family:var(--mono);font-size:11px;color:var(--faint)}
+  .field input{font-family:var(--mono);font-size:15px;width:112px;text-align:right;
+    padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);color:var(--ink)}
+  .field input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+  .outs{display:flex;flex-direction:column;gap:12px;justify-content:center;
+    border-left:1px solid var(--line);padding-left:26px}
+  @media(max-width:640px){.outs{border-left:none;padding-left:0;border-top:1px solid var(--line);padding-top:18px}}
+  .out{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .out .ol{font-size:13.5px;color:var(--muted)}
+  .out .ov{font-family:var(--mono);font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+  .out.hero .ov{font-size:27px}
+  .calc-note{font-size:12.5px;color:var(--faint);margin:16px 0 0;font-family:var(--mono);line-height:1.5}
+
+  .heat td.c{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:600;text-align:center;color:#0c0f12}
+  .heat td.hg{background:var(--good)} .heat td.ha{background:var(--warn)} .heat td.hr{background:var(--bad)}
+  .heat th{text-align:center} .heat th:first-child,.heat td:first-child{text-align:left;color:var(--ink)}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:var(--muted);font-family:var(--mono)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
+
+  .call{background:var(--surface-2);border:1px solid var(--line);border-radius:11px;padding:18px 20px;margin-top:16px}
+  .call .ct{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  ul{margin:8px 0 0;padding-left:20px;color:var(--muted);font-size:14.5px}
+  li{margin-bottom:7px}
+
+  .srclist{display:flex;flex-direction:column;gap:0}
+  .srcrow{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;
+    padding:13px 0;border-top:1px solid var(--line)}
+  .srcrow:first-child{border-top:none}
+  .srcrow .sl{font-size:14.5px}
+  .srcrow .sl small{display:block;color:var(--faint);font-size:12.5px;font-family:var(--mono);margin-top:2px}
+  .srcrow a{font-family:var(--mono);font-size:12.5px;color:var(--accent-ink);text-decoration:none;
+    border:1px solid var(--line);padding:6px 12px;border-radius:20px;white-space:nowrap}
+  .srcrow a:hover{background:var(--accent-soft);border-color:var(--accent)}
+  .foot{padding-top:26px;color:var(--faint);font-size:12.5px;font-family:var(--mono);line-height:1.6}
+</style>
+</head>
+<body>
+<div class="doc"><div class="col">
+<header class="masthead">
+    <div class="kicker"><span class="dot"></span> Uzum · настольные + мини вентиляторы · инвест-заметка</div>
+    <h1>Настольные и мини вентиляторы — стоит ли заходить</h1>
+    <p class="dek">Разбор ниши охлаждающих вентиляторов на Uzum по методологии ZoomSelling: ёмкость, помесячная динамика с YoY-якорями, ценовые сегменты, конкуренты, юнит-экономика. Пивот после микро-ниши вытяжных вентиляторов ($2k). Каждая ключевая цифра — реальные данные ZoomSelling или карточка Uzum.</p>
+    <div class="meta"><span>Снимок: 12.07.2026 · ZoomSelling Seller+</span> <span>Курс: ≈ 12 000 сум / $1</span> <span>Слои 1–5 сняты · 6–7 к подтверждению</span></div>
+  </header>
+<section><div class="verdict verdict-warn">
+    <span class="badge">Вердикт · точечно, сезонное окно</span>
+    <div class="vtext"><h3>Заходить можно, но только летним окном и только в настольные — не круглогодичная ставка.</h3>
+    <p>Размер реальный (<strong>≈ $64k/мес, пик июнь $97k</strong>), но ниша <strong>сжимается год к году</strong> (настольные −40%, мини −20% по пиковым месяцам) и <strong>экстремально сезонна</strong> (пик июнь, ноль ноя–мар). Мини — низкочековый капкан (маржа ≈8%); здоровье и деньги в <strong>настольных 100–150K</strong> (маржа ≈24%). Review-моата нет — верхний ряд достижим серией карточек. Рабочая стратегия: <strong>закупка апрель–май, распродать к августу, быстрый оборот, отстройка «тихий + датчик/пульт»</strong>. Не ставить на рост и не входить в остаток вне сезона.</p></div>
+  </div></section>
+<section><h2>Рынок ниши · настольные + мини · 30 дней</h2>
+    <div class="kpis"><div class="kpi"><div class="lbl">Ёмкость (30 дн)</div><div class="big">771,6M</div><div class="sub">сум · ≈ $64k/мес</div></div><div class="kpi"><div class="lbl">Пик · июнь</div><div class="big">1,17 млрд</div><div class="sub">сум · ≈ $97k · сезон</div></div><div class="kpi"><div class="lbl">YoY настольные (пик)</div><div class="big">−40%</div><div class="sub dn">год к году</div></div><div class="kpi"><div class="lbl">Продажи (30 дн)</div><div class="big">9 008</div><div class="sub">штук / мес</div></div></div>
+    <p style="margin-top:18px">Совокупная ёмкость двух ниш охлаждающих вентиляторов — <strong>771,6M сум/мес (≈ $64k)</strong>, в пик июня — <strong>1,17 млрд (≈ $97k)</strong>. Настольные <a class="src" href="https://datastudio.google.com/u/0/reporting/245a870c-f547-473b-9da0-2e522f42fe54/page/p_0g5cwzsdfd">408,2M/мес (30 дн), медиана 148K, 60% рынка по деньгам</a>; мини — 363,4M, медиана 55K, 6 005 шт (объём в штуках, но низкий чек). Это <strong>пивот</strong>: собственно вентиляционные ниши (клапан, вытяжные $2k, канальные $1,8k) оказались микро — деньги в вентиляторах сидят в <em>охлаждении</em>, а не в вентиляции окон.</p>
+    <div class="dims" style="margin-top:22px"><div class="dim"><span class="sdot a"></span><span class="dname">Ёмкость + тренд</span><span class="dnote">$64k/мес (пик июнь $97k) — размер есть, НО YoY −20…−40%: ниша сжимается</span></div><div class="dim"><span class="sdot g"></span><span class="dname">Порог входа по капиталу</span><span class="dnote">товар дешёвый, импорт Китай, тест-партия недорогая</span></div><div class="dim"><span class="sdot a"></span><span class="dname">Конкуренция</span><span class="dnote">раздроблена (топ &lt;4%), импорт ИП/MCHJ, нет review-моата у настольных (лидер ~124 отзыва)</span></div><div class="dim"><span class="sdot r"></span><span class="dname">Маржа commodity (мини 55K)</span><span class="dnote">≈8% — капкан фикс-сборов на низком чеке; мини избегать</span></div><div class="dim"><span class="sdot a"></span><span class="dname">Маржа ядро (настольные 130K)</span><span class="dnote">≈15–24% — рабочая при landed ≤50K и ДРР ≤15%; не жирная</span></div><div class="dim"><span class="sdot a"></span><span class="dname">Щель спроса</span><span class="dnote">укоренённого лидера нет — верхний ряд достижим серией карточек, но апсайд ограничен спадом</span></div><div class="dim"><span class="sdot r"></span><span class="dname">Сезонность</span><span class="dnote">экстремальная: пик июнь, ~0 ноя–мар; капитал вне лета мёртв</span></div></div>
+  </section>
+<section><h2>Динамика · помесячно с YoY</h2>
+    <h3>Летний спайк с пиком в июне — и ниже уровня прошлого года</h3>
+    <p>Выручка настольных по календарным месяцам (реальные данные <a class="src" href="https://datastudio.google.com/u/0/reporting/245a870c-f547-473b-9da0-2e522f42fe54/page/p_0g5cwzsdfd">ZoomSelling → Ниши</a>, помесячные пресеты). Спайк с апреля, пик июнь, спад в июль. <strong>YoY-якоря:</strong> июнь '25 = 1,4 млрд → '26 = 662M (−53%); май '25 = 486,7M → '26 = 469,3M (−4%). Мини за те же месяцы: −39% (май) / +10% (июнь).</p>
+    <div class="tw" style="padding:8px 4px"><svg viewBox="0 0 860 344" width="100%" role="img" style="min-width:600px;display:block" xmlns="http://www.w3.org/2000/svg">
+<title>Помесячная выручка ниши</title>
+<line x1="60" y1="300" x2="820" y2="300" stroke="var(--ink)"/>
+<text x="52" y="304" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">0</text>
+<line x1="60" y1="240" x2="820" y2="240" stroke="var(--line)"/>
+<text x="52" y="244" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">200</text>
+<line x1="60" y1="180" x2="820" y2="180" stroke="var(--line)"/>
+<text x="52" y="184" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">400</text>
+<line x1="60" y1="120" x2="820" y2="120" stroke="var(--line)"/>
+<text x="52" y="124" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">600</text>
+<line x1="60" y1="60" x2="820" y2="60" stroke="var(--line)"/>
+<text x="52" y="64" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">800</text>
+<rect x="91.2" y="292.4" width="89.7" height="7.6" rx="2" fill="var(--accent)"/>
+<text x="136.0" y="286.4" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--muted)">25</text>
+<text x="136.0" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--ink)">Мар&#x27;26</text>
+<rect x="243.2" y="283.3" width="89.7" height="16.7" rx="2" fill="var(--accent)"/>
+<text x="288.0" y="277.3" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--muted)">56</text>
+<text x="288.0" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted)">Апр</text>
+<rect x="395.2" y="159.2" width="89.7" height="140.8" rx="2" fill="var(--accent)"/>
+<text x="440.0" y="153.2" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--muted)">469</text>
+<text x="440.0" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted)">Май</text>
+<rect x="547.2" y="101.5" width="89.7" height="198.5" rx="2" fill="var(--accent)"/>
+<text x="592.0" y="95.5" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--accent-ink)">662</text>
+<text x="592.0" y="40" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--accent-ink)">пик · июнь (жара)</text>
+<text x="592.0" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--ink)">Июн</text>
+<rect x="699.2" y="177.5" width="89.7" height="122.5" rx="2" fill="var(--accent)" opacity="0.45"/>
+<text x="744.0" y="171.5" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--faint)">408</text>
+<text x="744.0" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--faint)">Июл*</text>
+<text x="744.0" y="336" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--good)">−53% г/г (июнь)</text>
+</svg></div>
+    <div class="legend" style="margin-top:4px"><span><i style="background:var(--accent)"></i> выручка настольных вентиляторов, млн сум/мес (реальные данные ZoomSelling)</span></div>
+    <div class="tw"><table class="pl"><thead><tr><th>Месяц</th><th class="n">Выручка</th><th class="n">Продажи, шт</th><th class="n">Δ мес</th></tr></thead><tbody><tr><td>Март &#x27;26</td><td class="n">25,2M</td><td class="n">200</td><td class="n ">—</td></tr><tr><td>Апрель</td><td class="n">55,6M</td><td class="n">451</td><td class="n pos">+121%</td></tr><tr><td>Май</td><td class="n">469,3M</td><td class="n">3 641</td><td class="n pos">+744%</td></tr><tr class="lead"><td>Июнь &#x27;26 (пик)</td><td class="n">661,6M</td><td class="n">4 870</td><td class="n pos">+41%</td></tr><tr><td>Июль (30 дн)*</td><td class="n">408,2M</td><td class="n">3 003</td><td class="n neg">−38%</td></tr></tbody></table></div>
+    <p style="margin-top:10px;font-size:12.5px;color:var(--faint)">* Июль — скользящие 30 дней (11.06–10.07), не полный месяц. Дропдаун «Период» ZoomSelling доскроллился до месяцев '25 — YoY снят по май–июнь.</p>
+    <div class="call"><div class="ct">Как читать</div><p style="margin:0;color:var(--muted);font-size:14.5px">Два красных флага сразу: <strong>сезонность</strong> (март 25M → июнь 662M = ×26, вне лета ≈ ноль) и <strong>YoY-спад</strong> (−40% настольные, −20% мини по пиковым месяцам — вероятен переток в кондиционеры). Профиль = сезонный товар в сжимающейся нише: работает только как быстрый оборот в летнее окно, не как круглогодичная ставка.</p></div>
+  </section>
+<section><h2>Конкуренты · настольные (витрина)</h2>
+    <p>Топ-карточки настольных на <a class="src" href="https://uzum.uz/ru/search?query=%D0%BD%D0%B0%D1%81%D1%82%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%B2%D0%B5%D0%BD%D1%82%D0%B8%D0%BB%D1%8F%D1%82%D0%BE%D1%80">витрине Uzum</a>. Ключевое — <strong>нет карточки с сильным review-моатом</strong>: лидер ~124 отзыва, дальше 20–49. Молодой раздроблённый рынок, страна — преимущественно Китай, бренд Akalon повторяется (house-бренд продавца).</p>
+    <div class="tw"><table><thead><tr><th>Товар (карточка)</th><th class="n">Цена, сум</th><th class="n">Рейтинг · отзывы</th><th>Заметка</th></tr></thead><tbody><tr class="lead"><td>Настольный вентилятор, 5 лопастей, мощный</td><td class="n">75 000</td><td class="n">4.6 · 124</td><td>топ-настольный по отзывам</td></tr><tr><td>Настольный Akalon, бесшумный, энергоэффект.</td><td class="n">115 000</td><td class="n">4.8 · 49</td><td>house-бренд Akalon</td></tr><tr><td>Настольный Akalon A-702, портативный</td><td class="n">148 900</td><td class="n">4.3 · 39</td><td>ядро 100–150K</td></tr><tr><td>Настольный, 3 режима, тихая работа</td><td class="n">139 900</td><td class="n">4.7 · 20</td><td>ядро 100–150K</td></tr><tr><td>Портативный мини-АС 3-в-1 (гибрид)</td><td class="n">67 320</td><td class="n">4.3 · 430</td><td>контекст: другой товар</td></tr><tr><td>Volto напольный 70вт (контекст)</td><td class="n">179 000</td><td class="n">4.4 · 54</td><td>напольные — отдельная ниша $83k</td></tr></tbody></table></div>
+    <p style="margin-top:14px;font-size:13px;color:var(--faint)">Выручка по карточкам и «момент лидера» (окна 30/60 дн) — плагин ZoomSelling, в этом прогоне не сняты (см. «К подтверждению»).</p>
+  </section>
+<section><h2>Ценовые сегменты · где деньги и штуки</h2>
+    <h3>Объём в 0–100K, здоровые деньги — в 100–150K (настольные)</h3>
+    <p>Распределение выручки и штук по ценовым бэндам (настольные + мини, 30 дн, шаг 50K, реальные данные <a class="src" href="https://datastudio.google.com/u/0/reporting/245a870c-f547-473b-9da0-2e522f42fe54/page/p_g4o1a65bfd">ZoomSelling → Ценовая сегментация</a>).</p>
+    <div class="tw" style="padding:8px 4px"><svg viewBox="0 0 860 342" width="100%" role="img" style="min-width:600px;display:block" xmlns="http://www.w3.org/2000/svg">
+<title>Распределение выручки и штук по ценовым сегментам</title>
+<line x1="60" y1="300" x2="820" y2="300" stroke="var(--ink)"/>
+<text x="52" y="304" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">0%</text>
+<line x1="60" y1="235" x2="820" y2="235" stroke="var(--line)"/>
+<text x="52" y="239" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">10%</text>
+<line x1="60" y1="170" x2="820" y2="170" stroke="var(--line)"/>
+<text x="52" y="174" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">20%</text>
+<line x1="60" y1="105" x2="820" y2="105" stroke="var(--line)"/>
+<text x="52" y="109" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">30%</text>
+<line x1="60" y1="40" x2="820" y2="40" stroke="var(--line)"/>
+<text x="52" y="44" text-anchor="end" font-size="11" font-family="var(--mono)" fill="var(--faint)">40%</text>
+<rect x="94" y="220.7" width="38" height="79.3" fill="var(--accent)"/>
+<rect x="140" y="76.4" width="38" height="223.6" fill="#d4537e"/>
+<text x="113" y="214.7" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--accent-ink)">12%</text>
+<text x="159" y="70.4" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="#993556">34%</text>
+<text x="113" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--ink)">&lt;50K</text>
+<rect x="246" y="114.8" width="38" height="185.2" fill="var(--accent)"/>
+<rect x="292" y="69.2" width="38" height="230.8" fill="#d4537e"/>
+<text x="265" y="108.8" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--accent-ink)">28%</text>
+<text x="311" y="63.2" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="#993556">36%</text>
+<text x="265" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--ink)">50–100K</text>
+<rect x="398" y="144.0" width="38" height="156.0" fill="var(--accent)"/>
+<rect x="444" y="184.3" width="38" height="115.7" fill="#d4537e"/>
+<text x="417" y="138.0" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--accent-ink)">24%</text>
+<text x="463" y="178.3" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="#993556">18%</text>
+<text x="417" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--ink)">100–150K</text>
+<rect x="550" y="207.7" width="38" height="92.3" fill="var(--accent)"/>
+<rect x="596" y="251.2" width="38" height="48.8" fill="#d4537e"/>
+<text x="569" y="201.7" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--accent-ink)">14%</text>
+<text x="615" y="245.2" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="#993556">8%</text>
+<text x="569" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--ink)">150–200K</text>
+<rect x="702" y="162.8" width="38" height="137.2" fill="var(--accent)"/>
+<rect x="748" y="268.8" width="38" height="31.2" fill="#d4537e"/>
+<text x="721" y="156.8" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--accent-ink)">21%</text>
+<text x="767" y="262.8" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="#993556">5%</text>
+<text x="721" y="320" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--ink)">200K+</text>
+</svg></div>
+    <div class="legend" style="margin-top:4px"><span><i style="background:var(--accent)"></i> доля выручки</span><span><i style="background:#d4537e"></i> доля штук</span><span>сегменты в сум</span></div>
+    <div class="tw"><table class="pl"><thead><tr><th>Ценовой сегмент</th><th class="n">Выручка</th><th class="n">% выручки</th><th class="n">Продажи</th><th class="n">% штук</th></tr></thead><tbody><tr><td>&lt; 50 000 (мини-россыпь)</td><td class="n">94,4M</td><td class="n">12,2%</td><td class="n">3 100</td><td class="n">34,4%</td></tr><tr class="lead"><td>50 000–100 000 (объём)</td><td class="n">219,9M</td><td class="n">28,5%</td><td class="n">3 200</td><td class="n">35,5%</td></tr><tr class="lead"><td>100 000–150 000 (ядро настольных)</td><td class="n">184,9M</td><td class="n">24,0%</td><td class="n">1 600</td><td class="n">17,8%</td></tr><tr><td>150 000–200 000</td><td class="n">109,6M</td><td class="n">14,2%</td><td class="n">677</td><td class="n">7,5%</td></tr><tr><td>200 000+ (премиум-хвост)</td><td class="n">162,7M</td><td class="n">21,1%</td><td class="n">435</td><td class="n">4,8%</td></tr></tbody></table></div>
+    <div class="call"><div class="ct">Что это меняет в решении</div><p style="margin:0;color:var(--muted);font-size:14.5px">Штуки концентрируются в <strong>0–100K</strong> (70% штук) — но это дешёвые мини (капкан фикс-сборов). Здоровые деньги при разумной марже — <strong>100–150K</strong> (24% выручки, 1 600 шт), где сидят настольные. Есть тонкий премиум-хвост 200K+ (21% выручки, но лишь 4,8% штук — башенные/крупные, мало объёма). Цель — <strong>100–150K настольные</strong>, не мини и не премиум-хвост.</p></div>
+  </section>
+<section><h2>Пять находок для решения</h2><div class="finds"><div class="find"><div class="fn">01</div><div><div class="ft">Ниша сжимается год к году — вход против тренда</div><p>По двум пиковым месяцам (май+июнь '25 → '26): <strong>настольные −40%</strong> (1 886M → 1 131M), <strong>мини −20%</strong> (1 219M → 974M). Июнь '25 у настольных был <strong>1,4 млрд</strong>, июнь '26 — лишь 662M (−53%). Это не растущая ниша; вероятная причина — переток спроса в кондиционеры/сплит-системы. Закладывать рост нельзя.</p></div></div><div class="find"><div class="fn">02</div><div><div class="ft">Экстремальная сезонность — товар живёт одно лето</div><p>Настольные: <strong>25M (март) → 662M (июнь) = ×26</strong>, затем −38% в июль. Ноябрь–март ≈ ноль. Капитал вне сезона мёртв. Единственное рабочее окно: закупка приходит <strong>апрель–май</strong>, распродать к <strong>августу</strong>, в остаток не входить.</p></div></div><div class="find"><div class="fn">03</div><div><div class="ft">Настольные ≠ мини по здоровью — фокус на настольные</div><p>Настольные: чек 148K → маржа ≈24% (фикс-сборы впитываются). Мини: чек 55K → маржа ≈8% — <strong>капкан фикс-сборов</strong> (≈38% цены), рой из 3 489 карточек, 37% продаются. Мини — низкочековое болото; заходить, если вообще, только в настольные 100–150K.</p></div></div><div class="find"><div class="fn">04</div><div><div class="ft">Нет review-моата — верхний ряд достижим серией карточек</div><p>Лидер настольных ~124 отзыва (75K), Akalon 49, остальные ≤40. Молодой раздроблённый рынок без укоренённого «кита» → стратегия <strong>«серия карточек в верхний ряд»</strong> (как органайзеры/мультистайлеры), а не «сдвинуть лидера». Но апсайд ограничен спадом ниши.</p></div></div><div class="find"><div class="fn">05</div><div><div class="ft">Импорт, локального моата нет — отстройка, не цена</div><p>Все крупные продавцы — реселлеры Китая (ИП-россыпь + MCHJ-компании), топ-продавец <4% (уровень бытовой техники). Узбекистан вентиляторы не производит — новый импортёр на равных, но это красный океан. Отстройка: <strong>тихий + дизайн + датчик/таймер + пульт</strong>, не демпинг.</p></div></div></div></section>
+<section><h2>Юнит-экономика · на 1 единицу</h2>
+    <h3>Настольный 130K против мини 55K — контраст решает</h3>
+    <p>Слева — настольный в ядре 100–150K (ASP 130 000, landed Китай ≈ 45 000). Справа — мини (55 000). Обе при ДРР 15%. Логистика усреднена (10 000); настольные объёмнее — уточнить по габариту.</p>
+    <div class="tw"><table class="pl"><thead><tr><th>Статья</th><th class="n">Настольный · 130K</th><th class="n">Мини · 55K</th></tr></thead><tbody><tr><td>Цена продажи (ASP)</td><td class="n">130 000</td><td class="n">55 000</td></tr><tr><td>Себестоимость landed</td><td class="n">-45 000</td><td class="n">-20 000</td></tr><tr><td>Комиссия Uzum</td><td class="n">-19 500</td><td class="n">-8 250</td></tr><tr><td>Логистика Uzum</td><td class="n">-10 000</td><td class="n">-10 000</td></tr><tr><td>Упаковка + хранение</td><td class="n">-2 500</td><td class="n">-2 500</td></tr><tr><td>Вывод + резерв возврата</td><td class="n">-2 500</td><td class="n">-1 750</td></tr><tr><td>Реклама (ДРР)</td><td class="n">-19 500</td><td class="n">-8 250</td></tr><tr><td><strong>Чистая прибыль / ед.</strong></td><td class="n pos">31 000 <span class="pct">23,8%</span></td><td class="n">4 250 <span class="pct">7,7%</span></td></tr><tr><td>ROI на закупку</td><td class="n pos">68,9%</td><td class="n">21,2%</td></tr><tr><td>Порог безубыт. ДРР</td><td class="n">38,8%</td><td class="n">22,7%</td></tr></tbody></table></div>
+    <p style="margin-top:14px">Настольный даёт <strong>≈ 31 000 сум (23,8% маржи)</strong>, мини — <strong>≈ 4 250 сум (7,7%)</strong>: чек 55K не выдерживает фикс-сборов. Экономика настольных рабочая, но не жирная и чувствительна к ДРР — а сезонный сжимающийся спрос ограничивает, сколько можно продать.</p>
+    <h3 style="margin-top:30px">Калькулятор — покрутите допущения</h3>
+    <div class="calc"><div class="calc-grid">
+      <div class="inputs">
+        <div class="field"><label for="asp">Цена продажи (ASP)</label><div><input id="asp" class="num" type="number" value="130000"><span class="unit"> сум</span></div></div>
+        <div class="field"><label for="land">Себестоимость landed</label><div><input id="land" class="num" type="number" value="45000"><span class="unit"> сум</span></div></div>
+        <div class="field"><label for="comm">Комиссия Uzum</label><div><input id="comm" class="num" type="number" value="15"><span class="unit"> %</span></div></div>
+        <div class="field"><label for="logi">Логистика Uzum</label><div><input id="logi" class="num" type="number" value="10000"><span class="unit"> сум</span></div></div>
+        <div class="field"><label for="drr">ДРР (реклама)</label><div><input id="drr" class="num" type="number" value="15"><span class="unit"> %</span></div></div>
+      </div>
+      <div class="outs">
+        <div class="out hero"><span class="ol">Чистая прибыль / ед.</span><span class="ov" id="o_net">—</span></div>
+        <div class="out"><span class="ol">Чистая маржа</span><span class="ov" id="o_mar">—</span></div>
+        <div class="out"><span class="ol">ROI на закупку</span><span class="ov" id="o_roi">—</span></div>
+        <div class="out"><span class="ol">Порог безубыт. ДРР</span><span class="ov" id="o_be">—</span></div>
+      </div>
+    </div>
+    <p class="calc-note">Фиксировано: упаковка 1 500 + хранение 1 000 + вывод 1% от ASP + резерв возврата 8% × 15 000 сум. Прибыль в $ — по курсу 12 000. Зелёный ≥ 20% маржи · жёлтый 10–20% · красный &lt; 10%.</p>
+    </div>
+    <h3 style="margin-top:30px">Чувствительность маржи · ASP 130 000</h3>
+    <p>Экономика настольных держится, пока landed ≤ 50K и ДРР ≤ 15%. Дорогая закупка + дорогая реклама уводят в красную зону.</p>
+    <div class="tw"><table class="heat"><thead><tr><th>landed ↓ / ДРР →</th><th class="n">10%</th><th class="n">15%</th><th class="n">20%</th><th class="n">25%</th></tr></thead><tbody><tr><td>35 000</td><td class="c hg">36,5</td><td class="c hg">31,5</td><td class="c hg">26,5</td><td class="c hg">21,5</td></tr><tr><td>45 000 <span class="pct">база</span></td><td class="c hg">28,8</td><td class="c hg">23,8</td><td class="c ha">18,8</td><td class="c ha">13,8</td></tr><tr><td>55 000</td><td class="c hg">21,2</td><td class="c ha">16,2</td><td class="c ha">11,2</td><td class="c hr">6,2</td></tr><tr><td>65 000</td><td class="c ha">13,5</td><td class="c hr">8,5</td><td class="c hr">3,5</td><td class="c hr">-1,5</td></tr></tbody></table></div>
+    <div class="legend"><span><i style="background:var(--good)"></i> ≥ 20% — здоровая</span><span><i style="background:var(--warn)"></i> 10–20% — терпимо</span><span><i style="background:var(--bad)"></i> &lt; 10% — не заходить</span></div>
+    <p style="margin-top:14px;font-size:13px;color:var(--faint)">Главный убийца экономики здесь — не чек (он ок у настольных), а связка ДРР × сезонный сжимающийся спрос: если карточку не разогнать в узкое летнее окно, реклама не отбивается.</p>
+  </section>
+<section><h2>К подтверждению (слои 6–7)</h2>
+    <p>Слои 1–5 сняты из ZoomSelling и витрины (ёмкость, помесячка+YoY, цены, продавцы, конкуренты). Для финального решения по закупке добрать быстрым плагин-проходом:</p>
+    <ul><li>Слой 6 — момент лидера: плагин ZoomSelling на карточке-лидере настольных (окна 30/60 дн, возраст карточки) для точной траектории</li><li>Слой 7 — SEO uz vs ru: ключи «ventilyator» (узб. латиница) vs «вентилятор» (рус.) vs родное «shamollatgich»; охваты, позиция лидера</li><li>Точные доли топ-3 продавцов ВНУТРИ ниши настольные/мини (снято на уровне «Бытовая техника»)</li><li>Разделить логистику по габариту: настольные объёмнее мини — уточнить тариф Uzum в кабинете селлера</li></ul>
+  </section>
+<section><h2>Источники</h2>
+    <div class="srclist"><div class="srcrow"><div class="sl">ZoomSelling → Ниши (ёмкость, помесячка, YoY)<small>отчёт 245a870c · фильтр: бытовая техника → вентиляторы → настольные + мини</small></div><a href="https://datastudio.google.com/u/0/reporting/245a870c-f547-473b-9da0-2e522f42fe54/page/p_0g5cwzsdfd">открыть ↗</a></div><div class="srcrow"><div class="sl">ZoomSelling → Ценовая сегментация<small>Бытовая техника → настольные + мини · шаг 50K</small></div><a href="https://datastudio.google.com/u/0/reporting/245a870c-f547-473b-9da0-2e522f42fe54/page/p_g4o1a65bfd">открыть ↗</a></div><div class="srcrow"><div class="sl">ZoomSelling → Селлеры<small>распределение по продавцам (уровень бытовой техники)</small></div><a href="https://datastudio.google.com/u/0/reporting/245a870c-f547-473b-9da0-2e522f42fe54/page/p_usw9zoa0cd">открыть ↗</a></div><div class="srcrow"><div class="sl">Витрина: настольные вентиляторы на Uzum<small>конкуренты, цены, отзывы, страна (Китай)</small></div><a href="https://uzum.uz/ru/search?query=%D0%BD%D0%B0%D1%81%D1%82%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%B2%D0%B5%D0%BD%D1%82%D0%B8%D0%BB%D1%8F%D1%82%D0%BE%D1%80">открыть ↗</a></div><div class="srcrow"><div class="sl">Витрина: мини-вентиляторы на Uzum<small>низкочековый сегмент (55K), рой клонов</small></div><a href="https://uzum.uz/ru/search?query=%D0%BC%D0%B8%D0%BD%D0%B8%20%D0%B2%D0%B5%D0%BD%D1%82%D0%B8%D0%BB%D1%8F%D1%82%D0%BE%D1%80">открыть ↗</a></div></div>
+    <p class="foot">Реальные данные ZoomSelling Seller+ и витрины uzum.uz, снимок 12.07.2026 (динамика — помесячные пресеты + YoY-якоря май–июнь '25). Оценки помечены как оценки: юнит-экономика (landed Китай, логистика по габариту, возврат ~8%, ДРР) — ориентировочна, уточняется в кабинете селлера. Доли продавцов сняты на уровне «Бытовая техника» (не изолированы по нише). Момент лидера (окна 30/60 дн) и SEO uz/ru — не сняты в этом прогоне. Курс ≈ 12 000 сум/$1 — перепроверить на дату.</p>
+  </section>
+<section style="border-bottom:none;padding-bottom:8px"><h2>Сборка · модель · статус</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:22px">
+      <div class="call" style="margin-top:0"><div class="ct">Собрано агентной системой</div><p style="margin:0;font-family:var(--mono);font-size:14px;color:var(--ink)">Constantin_Uzum_Ventilyatory_ZoomSelling_v1</p></div>
+      <div class="call" style="margin-top:0"><div class="ct">Модель</div><p style="margin:0;font-family:var(--mono);font-size:14px;color:var(--ink)">Opus 4.8</p></div>
+    </div>
+    <div class="ct" style="margin-bottom:12px;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Открытые вопросы — на утверждение</div>
+    <div style="display:flex;flex-direction:column;gap:11px"><div style="display:flex;align-items:center;gap:12px"><span style="width:17px;height:17px;border:1.5px solid var(--faint);border-radius:4px;flex:0 0 auto"></span><span style="font-size:15px;color:var(--ink)">Подтвердить вердикт «точечно · сезонное окно» по настольным вентиляторам</span></div><div style="display:flex;align-items:center;gap:12px"><span style="width:17px;height:17px;border:1.5px solid var(--faint);border-radius:4px;flex:0 0 auto"></span><span style="font-size:15px;color:var(--ink)">Решить: заходить в летнее окно 2027 (закупка апрель–май) или не входить в сезонный товар</span></div><div style="display:flex;align-items:center;gap:12px"><span style="width:17px;height:17px;border:1.5px solid var(--faint);border-radius:4px;flex:0 0 auto"></span><span style="font-size:15px;color:var(--ink)">Снять слои 6–7 (момент лидера + SEO) быстрым плагин-проходом перед закупкой</span></div><div style="display:flex;align-items:center;gap:12px"><span style="width:17px;height:17px;border:1.5px solid var(--faint);border-radius:4px;flex:0 0 auto"></span><span style="font-size:15px;color:var(--ink)">Утвердить финмодель (landed Китай, логистика по габариту, возврат ~8%)</span></div></div>
+  </section>
+</div></div>
+<script>
+(function(){
+  var ids=["asp","land","comm","logi","drr"];
+  function fmt(n){return Math.round(n).toLocaleString("ru-RU").replace(/,/g," ");}
+  function col(el,m){el.style.color = m>=20?"var(--good)":m>=10?"var(--warn)":"var(--bad)";}
+  function calc(){
+    var ASP=+document.getElementById("asp").value||0;
+    var L=+document.getElementById("land").value||0;
+    var comm=(+document.getElementById("comm").value||0)/100;
+    var logi=+document.getElementById("logi").value||0;
+    var drr=(+document.getElementById("drr").value||0)/100;
+    var pack=1500, stor=1000, wd=ASP*0.01, ret=0.08*15000;
+    var costsNoAds = L + ASP*comm + logi + pack + stor + wd + ret;
+    var beforeAds = ASP - costsNoAds;
+    var net = beforeAds - ASP*drr;
+    var margin = ASP>0 ? net/ASP*100 : 0;
+    var roi = L>0 ? net/L*100 : 0;
+    var beDrr = ASP>0 ? beforeAds/ASP*100 : 0;
+    var usd = net/12000;
+    var netEl=document.getElementById("o_net"), marEl=document.getElementById("o_mar");
+    netEl.textContent = fmt(net)+" сум  ($"+usd.toFixed(2)+")";
+    marEl.textContent = margin.toFixed(1)+"%";
+    document.getElementById("o_roi").textContent = roi.toFixed(1)+"%";
+    document.getElementById("o_be").textContent = beDrr.toFixed(1)+"%";
+    col(netEl,margin); col(marEl,margin);
+  }
+  ids.forEach(function(id){var e=document.getElementById(id); if(e){e.addEventListener("input",calc);}});
+  calc();
+})();
+</script>
+</body></html>
